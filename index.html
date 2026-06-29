@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sub-$10 Stock Momentum Watchlist</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+        margin: 0;
+        padding: 20px;
+    }
+    h1 {
+        color: #38bdf8;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background: #111827;
+    }
+    th, td {
+        padding: 12px;
+        border-bottom: 1px solid #334155;
+        text-align: left;
+    }
+    th {
+        background: #1f2937;
+    }
+    tr:hover {
+        background: #1e293b;
+    }
+    button {
+        margin-top: 15px;
+        padding: 10px 15px;
+        background: #38bdf8;
+        border: none;
+        color: black;
+        cursor: pointer;
+        font-weight: bold;
+        border-radius: 6px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🔥 Sub-$10 Momentum Watchlist (High Volatility Setup)</h1>
+<p>
+Not predictions — these are <b>high-movement small caps</b> with recent volume, news catalysts, or sector momentum.
+Use for scanning potential moves in Webull.
+</p>
+
+<table id="stockTable">
+    <tr>
+        <th>Ticker</th>
+        <th>Price Zone</th>
+        <th>Sector</th>
+        <th>Why it's on watch</th>
+    </tr>
+
+    <tr>
+        <td>MNTN</td>
+        <td>~$8</td>
+        <td>Ad Tech / AI Ads</td>
+        <td>Newer IPO, strong analyst attention, growth volatility</td>
+    </tr>
+
+    <tr>
+        <td>EOSE</td>
+        <td>~$6</td>
+        <td>Energy Storage</td>
+        <td>Battery/storage speculation + high retail volume swings</td>
+    </tr>
+
+    <tr>
+        <td>AVAH</td>
+        <td>~$8</td>
+        <td>Healthcare</td>
+        <td>Turnaround story + analyst coverage + earnings sensitivity</td>
+    </tr>
+
+    <tr>
+        <td>ADMA</td>
+        <td>~$8–9</td>
+        <td>Biotech</td>
+        <td>High volatility biotech with frequent news-driven spikes</td>
+    </tr>
+
+    <tr>
+        <td>RCAT</td>
+        <td>~$9</td>
+        <td>Defense / Drones</td>
+        <td>Retail momentum stock tied to defense + UAV hype cycles</td>
+    </tr>
+
+    <tr>
+        <td>CNTB</td>
+        <td>~$2</td>
+        <td>Biotech</td>
+        <td>Low float biotech = large % swings on small news</td>
+    </tr>
+
+    <tr>
+        <td>MBLY</td>
+        <td>~$7–8</td>
+        <td>AI / Autonomous Driving</td>
+        <td>AI driving narrative + big institutional attention</td>
+    </tr>
+
+    <tr>
+        <td>CLF</td>
+        <td>~$9–10</td>
+        <td>Materials / Steel</td>
+        <td>Macro-sensitive, moves on inflation + industrial demand</td>
+    </tr>
+</table>
+
+<button onclick="downloadCSV()">Download CSV for Webull</button>
+
+<script>
+function downloadCSV() {
+    let csv = "Ticker,Price Zone,Sector,Why\\n";
+    let rows = document.querySelectorAll("#stockTable tr");
+
+    for (let i = 1; i < rows.length; i++) {
+        let cols = rows[i].querySelectorAll("td");
+        let row = [];
+        cols.forEach(col => row.push(col.innerText));
+        csv += row.join(",") + "\\n";
+    }
+
+    let blob = new Blob([csv], { type: "text/csv" });
+    let url = URL.createObjectURL(blob);
+
+    let a = document.createElement("a");
+    a.href = url;
+    a.download = "sub10_stock_watchlist.csv";
+    a.click();
+}
+</script>
+
+<hr>
+<p style="font-size:12px; opacity:0.7;">
+Disclaimer: This is not financial advice. These are speculative, high-volatility stocks and can move sharply in both directions.
+</p>
+
+</body>
+</html>
